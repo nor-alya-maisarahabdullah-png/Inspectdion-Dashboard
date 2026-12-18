@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VT-ECS OQA — Batch Lot Entry [Build 2026-12-18.3]</title>
+<title>VT-ECS OQA — Batch Lot Entry [Build 2026-12-18.4]</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232e7de0'/%3E%3Crect x='16' y='18' width='32' height='26' rx='9' fill='%23f5faff'/%3E%3Cellipse cx='25' cy='31' rx='4' ry='4.6' fill='%232e7de0'/%3E%3Cellipse cx='39' cy='31' rx='4' ry='4.6' fill='%232e7de0'/%3E%3Cpath d='M24 38 Q32 43 40 38' stroke='%232e7de0' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='11' r='2.6' fill='%23ffd66b'/%3E%3Cline x1='32' y1='14' x2='32' y2='18' stroke='%23f5faff' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -631,7 +631,7 @@
   <div class="brand-divider"></div>
   <div style="display:flex; align-items:center; gap:10px;">
     <div class="title">QA Inspection Dashboard</div>
-    <span style="font-size:11px; font-weight:700; color:#0a7d32; background:rgba(18,122,58,0.1); border:1px solid rgba(18,122,58,0.3); border-radius:20px; padding:3px 10px;" title="This file is loaded and running — bump this tag whenever it's updated so you can confirm you're viewing the latest index.html.">Build 2026-12-18.3</span>
+    <span style="font-size:11px; font-weight:700; color:#0a7d32; background:rgba(18,122,58,0.1); border:1px solid rgba(18,122,58,0.3); border-radius:20px; padding:3px 10px;" title="This file is loaded and running — bump this tag whenever it's updated so you can confirm you're viewing the latest index.html.">Build 2026-12-18.4</span>
   </div>
   <button type="button" class="logout-btn" id="logoutBtn" title="Log out and return to the login page">Logout</button>
 </header>
@@ -3114,7 +3114,7 @@ function createLotPanel(cfg){
     </select>`;
   }
 
-  const REJECT_CATEGORIES = ['NA','ViE Process Induce','Design Limitation','Supplier Induce','Material Defect','Others'];
+  const REJECT_CATEGORIES = ['NA','Process Induce','Design Limitation','Supplier Induce','Material Defect','Others'];
   function rejectCategorySelect(value){
     return `<select class="cell-input wide" data-field="rejectCategory">
       ${REJECT_CATEGORIES.map(c => `<option value="${c}" ${value===c?'selected':''}>${c}</option>`).join('')}
@@ -3438,7 +3438,7 @@ function createLotPanel(cfg){
     </select>`;
   }
 
-  const VE_REJECT_CATEGORIES = ['NA','ViE Process Induce','Design Limitation','Supplier Induce','Material Defect','Others'];
+  const VE_REJECT_CATEGORIES = ['NA','Process Induce','Design Limitation','Supplier Induce','Material Defect','Others'];
   function veRejectCategorySelect(value){
     return `<select class="cell-input wide" data-field="rejectCategory">
       ${VE_REJECT_CATEGORIES.map(c => `<option value="${c}" ${value===c?'selected':''}>${c}</option>`).join('')}
