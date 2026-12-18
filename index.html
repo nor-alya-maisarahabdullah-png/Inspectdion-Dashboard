@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VT-ECS OQA — Batch Lot Entry [Build 2026-12-18.1]</title>
+<title>VT-ECS OQA — Batch Lot Entry [Build 2026-12-18.3]</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232e7de0'/%3E%3Crect x='16' y='18' width='32' height='26' rx='9' fill='%23f5faff'/%3E%3Cellipse cx='25' cy='31' rx='4' ry='4.6' fill='%232e7de0'/%3E%3Cellipse cx='39' cy='31' rx='4' ry='4.6' fill='%232e7de0'/%3E%3Cpath d='M24 38 Q32 43 40 38' stroke='%232e7de0' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='11' r='2.6' fill='%23ffd66b'/%3E%3Cline x1='32' y1='14' x2='32' y2='18' stroke='%23f5faff' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -631,7 +631,7 @@
   <div class="brand-divider"></div>
   <div style="display:flex; align-items:center; gap:10px;">
     <div class="title">QA Inspection Dashboard</div>
-    <span style="font-size:11px; font-weight:700; color:#0a7d32; background:rgba(18,122,58,0.1); border:1px solid rgba(18,122,58,0.3); border-radius:20px; padding:3px 10px;" title="This file is loaded and running — bump this tag whenever it's updated so you can confirm you're viewing the latest index.html.">Build 2026-12-18.1</span>
+    <span style="font-size:11px; font-weight:700; color:#0a7d32; background:rgba(18,122,58,0.1); border:1px solid rgba(18,122,58,0.3); border-radius:20px; padding:3px 10px;" title="This file is loaded and running — bump this tag whenever it's updated so you can confirm you're viewing the latest index.html.">Build 2026-12-18.3</span>
   </div>
   <button type="button" class="logout-btn" id="logoutBtn" title="Log out and return to the login page">Logout</button>
 </header>
@@ -642,7 +642,7 @@
     <button type="button" class="tab-btn active" data-tab="panel-fg">FG Data</button>
     <button type="button" class="tab-btn" data-tab="panel-semifg">SemiFG Data</button>
     <button type="button" class="tab-btn" data-tab="panel-ve">Vision Expert Data</button>
-    <button type="button" class="tab-btn" data-tab="panel-rma">RMA Data</button>
+    <button type="button" class="tab-btn" data-tab="panel-rma">3G RMA Data</button>
     <button type="button" class="tab-btn" data-tab="panel-g3n">3G NEW Data</button>
     <button type="button" class="tab-btn" data-tab="panel-lookup">Lookup</button>
     <button type="button" class="tab-btn" data-tab="panel-accept">IPC-A-610</button>
@@ -983,8 +983,8 @@
           <label>QA Procedure</label>
           <div id="veQaProcBox" style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; min-height:44px;">
             <a id="veQaProcLinkStd" href="https://eqms.vitrox.com.my/wiview/6587" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline; font-size:13px;">📄 WI — Standard (XS/VS/XC-1XX) ↗</a>
-            <a id="veQaProcLinkXm" href="https://eqms.vitrox.com.my/wiview/6586" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline; font-size:13px;">📄 WI — Code Reader/Smart Camera (XM) ↗</a>
-            <a id="veQaProcLinkXc330m" href="https://eqms.vitrox.com.my/wiview/6588" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline; font-size:13px;">📄 Model XC-330M (XM) ↗</a>
+            <a id="veQaProcLinkXm" href="https://eqms.vitrox.com.my/wiview/6874" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline; font-size:13px;">📄 WI — Code Reader/Smart Camera (XM) ↗</a>
+            <a id="veQaProcLinkXc330m" href="https://eqms.vitrox.com.my/wiview/6909" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline; font-size:13px;">📄 Model XC-330M (XM) ↗</a>
             <a id="veQaProcLinkXc330" href="https://eqms.vitrox.com.my/wiview/6589" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline; font-size:13px;">📄 Model XC-330 WI ↗</a>
           </div>
         </div>
@@ -1357,7 +1357,7 @@
             <option value="fg">FG Data</option>
             <option value="semifg">SemiFG Data</option>
             <option value="ve">Vision Expert Data</option>
-            <option value="rma">RMA Data</option>
+            <option value="rma">3G RMA Data</option>
             <option value="g3n">3G NEW Data</option>
           </select>
         </div>
