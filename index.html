@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VT-ECS OQA — Batch Lot Entry [Build 2026-10-01.1]</title>
+<title>VT-ECS OQA — Batch Lot Entry [Build 2026-12-18.1]</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232e7de0'/%3E%3Crect x='16' y='18' width='32' height='26' rx='9' fill='%23f5faff'/%3E%3Cellipse cx='25' cy='31' rx='4' ry='4.6' fill='%232e7de0'/%3E%3Cellipse cx='39' cy='31' rx='4' ry='4.6' fill='%232e7de0'/%3E%3Cpath d='M24 38 Q32 43 40 38' stroke='%232e7de0' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='11' r='2.6' fill='%23ffd66b'/%3E%3Cline x1='32' y1='14' x2='32' y2='18' stroke='%23f5faff' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -631,7 +631,7 @@
   <div class="brand-divider"></div>
   <div style="display:flex; align-items:center; gap:10px;">
     <div class="title">QA Inspection Dashboard</div>
-    <span style="font-size:11px; font-weight:700; color:#0a7d32; background:rgba(18,122,58,0.1); border:1px solid rgba(18,122,58,0.3); border-radius:20px; padding:3px 10px;" title="This file is loaded and running — bump this tag whenever it's updated so you can confirm you're viewing the latest index.html.">Build 2026-10-01.1</span>
+    <span style="font-size:11px; font-weight:700; color:#0a7d32; background:rgba(18,122,58,0.1); border:1px solid rgba(18,122,58,0.3); border-radius:20px; padding:3px 10px;" title="This file is loaded and running — bump this tag whenever it's updated so you can confirm you're viewing the latest index.html.">Build 2026-12-18.1</span>
   </div>
   <button type="button" class="logout-btn" id="logoutBtn" title="Log out and return to the login page">Logout</button>
 </header>
@@ -766,8 +766,7 @@
           <tr>
             <th>Date</th><th>Inspected&#10;by</th><th>Status&#10;IN</th><th>Part&#10;Description</th><th>#SN</th>
             <th>Qty&#10;IN</th><th>Qty&#10;PASS</th><th>Qty&#10;FAIL</th>
-            <th>ATS/PC&#10;Result</th><th>Illumination&#10;Calibration</th><th>Grid&#10;Calibration</th>
-            <th>Light Source Offline test&#10;/UV Light Test</th><th>Burn in&#10;test</th><th>LSC LED&#10;test</th>
+            <th>ATS/PC&#10;Result</th><th>Offline&#10;Test</th>
             <th>Reject&#10;Description</th><th>Reject&#10;Category</th><th>DMR#</th><th>Remarks</th><th>Job&#10;Number</th><th></th>
           </tr>
         </thead>
@@ -3092,11 +3091,13 @@ function createLotPanel(cfg){
   partDescInput.addEventListener('input', updateQaProcedure);
   partDescInput.addEventListener('blur', () => applyQaMatch(true));
 
-  // The 6 inspection tests drive the overall unit result automatically, but only
+  // The 2 inspection tests drive the overall unit result automatically, but only
   // while Qty In is left at the default of 1 (one unit, one clean result). If a
   // worker bumps Qty In up for a special/batch case, auto-fill stops entirely so
   // they have full manual control over Qty Pass/Fail for that row.
-  const TEST_FIELDS = ['atsPc', 'illumCal', 'gridCal', 'lightSource', 'burnIn', 'lscLed'];
+  // "Offline Test" replaces Illumination Calibration, Grid Calibration and
+  // Light Source Offline test / UV Light Test; Burn in test and LSC LED test are removed.
+  const TEST_FIELDS = ['atsPc', 'offlineTest'];
   const DEFAULT_QTY_IN = '1';
   function computeAutoResult(row){
     const results = TEST_FIELDS.map(f => row[f]);
@@ -3132,11 +3133,7 @@ function createLotPanel(cfg){
       <td><input class="cell-input" data-field="qtyPass" value="${escapeHtml(r.qtyPass)}" inputmode="numeric"></td>
       <td><input class="cell-input" data-field="qtyFail" value="${escapeHtml(r.qtyFail)}" inputmode="numeric"></td>
       <td>${ratingSelect('atsPc', r.atsPc)}</td>
-      <td>${ratingSelect('illumCal', r.illumCal)}</td>
-      <td>${ratingSelect('gridCal', r.gridCal)}</td>
-      <td>${ratingSelect('lightSource', r.lightSource)}</td>
-      <td>${ratingSelect('burnIn', r.burnIn)}</td>
-      <td>${ratingSelect('lscLed', r.lscLed)}</td>
+      <td>${ratingSelect('offlineTest', r.offlineTest)}</td>
       <td><input class="cell-input reject" data-field="rejectDesc" value="${escapeHtml(r.rejectDesc)}"></td>
       <td>${rejectCategorySelect(r.rejectCategory)}</td>
       <td><input class="cell-input" data-field="dmr" value="${escapeHtml(r.dmr)}"></td>
@@ -3152,8 +3149,7 @@ function createLotPanel(cfg){
   // near the top of this file) — one script, one sheet, read + write both.
   const SHEETS_URL = FG_LOOKUP_URL;
   const CSV_HEADERS = ['Date','Inspected by','Status IN','Part Description','#SN','Qty IN','Qty PASS','Qty FAIL',
-    'ATS/PC Result','Illumination Calibration','Grid Calibration','Light Source Offline test /UV Light Test',
-    'Burn in test','LSC LED test','Reject Description','Reject Category','DMR#','Remarks','Job Number'];
+    'ATS/PC Result','Offline Test','Reject Description','Reject Category','DMR#','Remarks','Job Number'];
 
   createLotPanel({
     moduleKey: 'fg',
@@ -3169,7 +3165,7 @@ function createLotPanel(cfg){
       clearLotBtn: 'clearLotBtn', exportBtn: 'exportBtn', sheetsStatus: 'sheetsStatus',
       lotQtyBanner: 'lotQtyBanner', dupSerialBanner: 'dupSerialBanner', logBody: 'logBody'
     },
-    colspan: 20,
+    colspan: 16,
     primaryField: 'serial',
     partIdLabel: 'Part ID',
     descLabel: 'Part Description',
@@ -3197,8 +3193,7 @@ function createLotPanel(cfg){
     }),
     stickyRowFields: (lastUsed) => ({
       qtyIn: lastUsed.qtyIn, qtyPass: lastUsed.qtyPass, qtyFail: lastUsed.qtyFail,
-      atsPc: lastUsed.atsPc, illumCal: lastUsed.illumCal, gridCal: lastUsed.gridCal,
-      lightSource: lastUsed.lightSource, burnIn: lastUsed.burnIn, lscLed: lastUsed.lscLed,
+      atsPc: lastUsed.atsPc, offlineTest: lastUsed.offlineTest,
       rejectDesc: lastUsed.rejectDesc, rejectCategory: lastUsed.rejectCategory, dmr: lastUsed.dmr, remarks: lastUsed.remarks
     }),
     // Since the test fields are sticky (inherited from the previous row), a new
@@ -3208,13 +3203,13 @@ function createLotPanel(cfg){
     computeAutoResult,
     isAutoTriggerField: (field, row) => TEST_FIELDS.includes(field) && String(row.qtyIn) === DEFAULT_QTY_IN,
 
-    stickyFields: ['qtyIn', 'atsPc', 'illumCal', 'gridCal', 'lightSource', 'burnIn', 'lscLed', 'rejectDesc', 'rejectCategory', 'dmr', 'remarks'],
+    stickyFields: ['qtyIn', 'atsPc', 'offlineTest', 'rejectDesc', 'rejectCategory', 'dmr', 'remarks'],
     // A Fail on a test field is a one-off defect on THIS unit — it should never
     // become the default for rows added afterward. Only Pass/N/A carry forward.
     noCarryIf: (field, value) => TEST_FIELDS.includes(field) && value === 'Fail',
     freshLastUsed: () => ({
       qtyIn: '1', qtyPass: '', qtyFail: '',
-      atsPc: 'N/A', illumCal: 'N/A', gridCal: 'N/A', lightSource: 'N/A', burnIn: 'N/A', lscLed: 'N/A',
+      atsPc: 'N/A', offlineTest: 'N/A',
       rejectDesc: '', rejectCategory: 'NA', dmr: '', remarks: ''
     }),
 
@@ -3237,7 +3232,7 @@ function createLotPanel(cfg){
     rowsAsArrays: (rows) => rows.reverse().map(r => [
       "'" + r.date, r.inspector, r.status, r.partDescription, r.serial,
       r.qtyIn, r.qtyPass, r.qtyFail,
-      r.atsPc, r.illumCal, r.gridCal, r.lightSource, r.burnIn, r.lscLed,
+      r.atsPc, r.offlineTest,
       r.rejectDesc, r.rejectCategory, r.dmr, r.remarks, r.jobNumber
     ]),
     blankLabel: 'blank serial(s)',
